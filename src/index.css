@@ -19,8 +19,8 @@
   --surface-radius: 6px;
   --surface-radius-sm: 4px;
 
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: max(env(safe-area-inset-top, 0px), 28px);
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
 }
 
 @layer base {
@@ -45,13 +45,14 @@
   }
 
   header,
-  .header,
-  .app-header,
-  nav.fixed,
-  .fixed-top,
+  nav,
+  [class*="fixed"],
+  [class*="sticky"],
   [class*="header"],
-  [class*="top-bar"] {
-    padding-top: calc(var(--safe-top) + 8px);
+  [class*="Header"],
+  [class*="top-"],
+  [class*="bar"] {
+    scroll-margin-top: var(--safe-top);
   }
 
   ::selection {
