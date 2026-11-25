@@ -18,6 +18,9 @@
   --surface-border-style: solid;
   --surface-radius: 6px;
   --surface-radius-sm: 4px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 @layer base {
@@ -35,8 +38,20 @@
     color: var(--text-primary);
     min-height: 100vh;
     margin: 0;
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
     transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
       color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  header,
+  .header,
+  .app-header,
+  nav.fixed,
+  .fixed-top,
+  [class*="header"],
+  [class*="top-bar"] {
+    padding-top: calc(var(--safe-top) + 8px);
   }
 
   ::selection {
