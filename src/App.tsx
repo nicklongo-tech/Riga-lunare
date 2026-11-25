@@ -212,7 +212,11 @@ export default function App() {
   return (
     <div
       className="min-h-screen flex flex-col"
-      style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--text-primary)' }}
+      style={{
+        backgroundColor: 'var(--bg-canvas)',
+        color: 'var(--text-primary)',
+        paddingTop: 'max(env(safe-area-inset-top, 0px), 36px)',
+      }}
     >
       <TopBar onOpenCustomizer={() => setCustomizerOpen(true)} />
 
