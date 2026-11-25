@@ -19,7 +19,9 @@ jobs:
 
       - run: bun install
       - run: bun run build
-      - run: |
+      - name: Init & sync Capacitor Android
+        run: |
+          rm -f capacitor.config.ts
           if [ ! -d "android" ]; then
             bunx cap add android
           fi
