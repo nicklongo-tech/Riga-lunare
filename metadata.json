@@ -1,0 +1,8 @@
+{
+  "name": "Riga Lunare",
+  "description": "Calendario lunare minimalista e interamente personalizzabile con le otto fasi della riga della luna, diario giornaliero e previsioni delle prossime lune.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
